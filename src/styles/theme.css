@@ -1,0 +1,156 @@
+/* DeCore AI · 双模式设计系统 v2.0
+   主色：荧光绿 #BEFF32 (R190 G255 B50)
+   风格：扁平化现代 Fintech Dashboard，深浅模式设计语言统一 */
+
+/* OPPO Sans 4.0（计划书 §十 决策点 6）：中英文统一字族 */
+@font-face {
+  font-family: "OPPO Sans";
+  src: url("/fonts/OPPOSans-4.0.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OPPOSans";
+  src: url("/fonts/OPPOSans-4.0.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 字体 */
+  --font-sans: "OPPO Sans", "OPPOSans", "PingFang SC", "Microsoft YaHei",
+    system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --font-num: "OPPO Sans", "OPPOSans", ui-monospace, monospace;
+
+  /* 布局 */
+  --sidebar-w: 240px;
+  --topbar-h: 64px;
+  --nav-item-h: 44px;
+  --logo-h: 64px;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-btn: 10px;
+  --radius-card: 16px;
+  --radius-modal: 20px;
+  --radius-input: 10px;
+  --radius-tag: 6px;
+  --radius-pill: 999px;
+
+  /* 间距（4px 基线） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-normal: 200ms;
+  --dur-slow: 260ms;
+}
+
+/* ========== 深色模式 ========== */
+[data-theme="dark"],
+:root:not([data-theme]) {
+  /* 背景 */
+  --bg-base: #0a0a0a;
+  --bg-surface: #111111;
+  --bg-elevated: #1a1a1a;
+  --bg-hover: #222222;
+  --bg-pressed: #2a2a2a;
+  --bg-overlay: rgba(255, 255, 255, 0.06);
+
+  /* 边框 */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* 主色 — 荧光绿 */
+  --accent-primary: #BEFF32;
+  --accent-bright: #D4FF66;
+  --accent-deep: #9BD61A;
+  --accent-glow: 0 0 24px rgba(190, 255, 50, 0.35);
+  --accent-soft: rgba(190, 255, 50, 0.12);
+
+  /* 语义色 */
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --info: #60A5FA;
+
+  /* 文字 */
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #808080;
+  --text-disabled: #555555;
+  --text-inverse: #0a0a0a;
+
+  /* 涨跌色（A 股惯例） */
+  --up: #ef4444;
+  --down: #22c55e;
+  --flat: #808080;
+
+  /* 阴影（深色模式极弱，扁平化） */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 24px rgba(190, 255, 50, 0.25);
+}
+
+/* ========== 浅色模式 ========== */
+[data-theme="light"] {
+  /* 背景 */
+  --bg-base: #f2f2f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f7f7f5;
+  --bg-hover: #ececea;
+  --bg-pressed: #e3e3e1;
+  --bg-overlay: rgba(0, 0, 0, 0.03);
+
+  /* 边框 */
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.16);
+
+  /* 主色 — 荧光绿 */
+  --accent-primary: #A8E600;
+  --accent-bright: #BEFF32;
+  --accent-deep: #8BC300;
+  --accent-glow: 0 0 20px rgba(168, 230, 0, 0.25);
+  --accent-soft: rgba(168, 230, 0, 0.12);
+
+  /* 语义色 */
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  /* 文字 */
+  --text-primary: #0f0f0f;
+  --text-secondary: #4a4a4a;
+  --text-tertiary: #8a8a8a;
+  --text-disabled: #bdbdbd;
+  --text-inverse: #ffffff;
+
+  /* 涨跌色（A 股惯例） */
+  --up: #dc2626;
+  --down: #16a34a;
+  --flat: #8a8a8a;
+
+  /* 阴影（浅色模式更轻） */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 20px rgba(168, 230, 0, 0.18);
+}

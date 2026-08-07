@@ -1,0 +1,22 @@
+{
+  "name": "decorce-ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "DeCore AI - 门窗设计师 + 小红书运营者的一人公司工作台",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0",
+    "lucide": "^0.525.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "typescript": "^5.5.0",
+    "vite": "^6.0.0"
+  }
+}

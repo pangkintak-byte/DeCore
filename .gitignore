@@ -1,0 +1,36 @@
+# ---- Dependencies ----
+node_modules/
+
+# ---- Build output (Cloudflare Pages builds this from source) ----
+dist/
+
+# ---- Rust / Tauri desktop backend (not needed for the static web frontend) ----
+src-tauri/
+
+# ---- Local data / database (root only; src/data is app source & must be committed) ----
+/data/
+*.db
+*.db-wal
+*.db-shm
+
+# ---- Local tooling / runtime dirs (not for web deploy) ----
+.workbuddy/
+.chrome9333/
+
+# ---- Backups & previous dist copies ----
+backups/
+dist_bak*/
+dist_bak*/
+
+# ---- Root preview / screenshot images (binary, not for web deploy) ----
+screenshot-*.png
+v2-*.png
+v3-*.png
+v4-*.png
+trade-*.png
+
+# ---- Misc ----
+*.zip
+.DS_Store
+.idea/
+.vscode/
