@@ -1,6 +1,7 @@
 // 场景图 Render Studio（P1 核心链路）
 // 工作流：产品 → 风格图上传(角色识别) → 场景判定 → 提示词(铁律) → 出图 → 历史+计费 → 批量
 import { invoke } from "../api/ipc";
+import { addImageAssets } from "../lib/assets";
 import { effectiveRefs, loadProducts, type Product } from "../data/products";
 import {
   addStyleHistory,
@@ -70,6 +71,8 @@ let renders: RenderItem[] = [];
 let batchOpen = false;
 let batchSel = new Set<string>();
 let pasteBound = false; // 防止 SPA 重复渲染时重复绑定 document paste 监听
+let lastRenderImage = ""; // 最近一次出图结果（用于「存资产」）
+let lastRenderName = "";
 
 function resolveMode(): SceneMode {
   if (mode === "indoor" || mode === "malaysia" || mode === "mideast" || mode === "person") return mode;
@@ -160,6 +163,22 @@ function demoImage(p: Product, m: SceneMode): string {
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
+function toast(msg: string) {
+  let t = document.getElementById("dc-toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "dc-toast";
+    t.style.cssText =
+      "position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#1E293B;color:#E2E8F0;" +
+      "padding:10px 18px;border-radius:10px;font-size:13px;border:1px solid rgba(255,255,255,0.08);" +
+      "box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:9999;opacity:0;transition:opacity .2s ease;pointer-events:none";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  (t as HTMLElement).style.opacity = "1";
+  setTimeout(() => ((t as HTMLElement).style.opacity = "0"), 1800);
+}
+
 export function renderRender(el: HTMLElement) {
   el.innerHTML = `
   <div class="page-head">
@@ -167,6 +186,7 @@ export function renderRender(el: HTMLElement) {
       <div class="page-title">场景图</div>
     </div>
     <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary" id="btn-save-asset" disabled><i data-lucide="save"></i>存资产</button>
       <button class="btn btn-secondary" id="btn-batch"><i data-lucide="layers"></i>批量出图</button>
       <button class="btn btn-primary" id="btn-generate" disabled><i data-lucide="sparkles"></i>开始出图</button>
     </div>
@@ -284,9 +304,18 @@ export function renderRender(el: HTMLElement) {
   bindControls();
   bindGenerate();
   bindBatch();
+  bindSaveAsset();
   refreshPrompt();
   refreshHistory();
   renderStyleHistory();
+
+  // 反推提示词页「去出图」预填提示词（消费后清除，避免重复触发）
+  const passed = sessionStorage.getItem("decorcore_render_prompt");
+  if (passed) {
+    sessionStorage.removeItem("decorcore_render_prompt");
+    const pb = document.getElementById("prompt-box") as HTMLTextAreaElement | null;
+    if (pb) pb.value = passed;
+  }
 }
 
 // ---------- 产品库（选择，数据来自 products.ts 共享层）----------
@@ -563,7 +592,7 @@ function bindGenerate() {
     btn.disabled = true;
     const old = btn.innerHTML;
     btn.innerHTML = '<i data-lucide="loader"></i>出图中…';
-    import("lucide").then(({ createIcons }) => createIcons());
+    import("lucide").then(({ createIcons, icons }) => createIcons({ icons }));
     const m = resolveMode();
     try {
       const r = await invoke<RenderItem>("create_render", {
@@ -604,6 +633,22 @@ function showResult(r: RenderItem) {
   if (hint) hint.remove();
   canvas.style.backgroundImage = `url("${r.image}")`;
   canvas.innerHTML = `<div style="position:absolute;bottom:10px;right:12px" class="tag tag-success">${r.resolution} · ${r.aspect} · ¥${r.cost.toFixed(2)}</div>`;
+  lastRenderImage = r.image;
+  lastRenderName = r.product_name;
+  const sb = document.getElementById("btn-save-asset") as HTMLButtonElement | null;
+  if (sb) sb.disabled = false;
+}
+
+// 把最近一次出图结果保存到「素材资产中心」
+function bindSaveAsset() {
+  document.getElementById("btn-save-asset")?.addEventListener("click", () => {
+    if (!lastRenderImage) return;
+    const n = addImageAssets(
+      [{ url: lastRenderImage, name: lastRenderName || "场景图" }],
+      { board: "AI 生图", source: "场景图生成", type: "image", tags: ["生图"] }
+    );
+    toast(`已保存到素材资产中心（${n} 张）`);
+  });
 }
 
 // ---------- 批量 ----------

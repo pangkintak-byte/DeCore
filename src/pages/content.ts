@@ -119,7 +119,7 @@ export async function renderContent(el: HTMLElement) {
     </div>
   </div>`;
 
-  const icons = () => import("lucide").then((m: any) => m.createIcons());
+  const icons = () => import("lucide").then((m: any) => m.createIcons({ icons: m.icons }));
 
   const refreshPreview = () => {
     const prod = products.find((p) => p.uid === (el.querySelector("#ct-prod") as HTMLSelectElement).value);

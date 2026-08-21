@@ -67,7 +67,7 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 function icons() {
-  import("lucide").then((m: any) => m.createIcons());
+  import("lucide").then((m: any) => m.createIcons({ icons: m.icons }));
 }
 function esc(s: string): string {
   return (s || "").replace(/[&<>"]/g, (c) =>
